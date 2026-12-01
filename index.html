@@ -36,23 +36,19 @@ html,body{
 }
 .hidden{display:none!important}
 
-/* Native App Shell */
 .app-shell{
   position:fixed;inset:0;width:100%;height:100%;
   display:flex;flex-direction:column;background:var(--bg);
 }
 
-/* Fullscreen Map Background */
 .bg-map{position:fixed;inset:0;z-index:0;background:#090d16}
 
-/* Crisp High-Contrast Dark Map */
 .dark-tiles .leaflet-tile-pane{
   filter:invert(100%) hue-rotate(180deg) brightness(96%) contrast(116%) saturate(135%);
 }
 .leaflet-tile-container img{image-rendering:auto}
 .leaflet-control-attribution,.leaflet-control-zoom{display:none!important}
 
-/* Smooth Animated Zone Glow & Storm Border */
 @keyframes zoneBreath{
   0%,100%{stroke-opacity:1;stroke-width:3.5}
   50%{stroke-opacity:.75;stroke-width:4.5}
@@ -62,7 +58,6 @@ html,body{
   filter:drop-shadow(0 0 8px rgba(217,70,239,.85));
 }
 
-/* Pulsing Live GPS Blue Dot */
 .gps-beacon{
   position:relative;width:24px;height:24px;display:flex;align-items:center;justify-content:center;
 }
@@ -81,7 +76,6 @@ html,body{
   100%{transform:scale(2.1);opacity:0}
 }
 
-/* Zone Center & Corner Resize Handles */
 .zpin{
   width:38px;height:38px;border-radius:50%;
   background:linear-gradient(135deg,#0a84ff,#2563eb);
@@ -99,7 +93,6 @@ html,body{
 }
 .corner-handle:hover,.corner-handle:active{transform:scale(1.25);background:#fdf4ff}
 
-/* Top Floating Glass Bar */
 .topbar{
   position:fixed;top:0;left:0;right:0;z-index:1100;
   padding:max(12px,env(safe-area-inset-top)) 14px 10px;
@@ -123,7 +116,6 @@ html,body{
 }
 .icon-btn:active{transform:scale(.9);background:rgba(34,40,56,.95)}
 
-/* Home HUD Pill */
 .zone-hud-pill{
   position:fixed;left:14px;top:max(64px,calc(env(safe-area-inset-top) + 52px));z-index:850;
   background:rgba(15,18,26,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
@@ -145,7 +137,6 @@ html,body{
   display:flex;flex-direction:column;gap:8px;
 }
 
-/* Sleek Glass Bottom Sheet */
 .home-sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:900;
   height:42vh;max-height:84vh;
@@ -165,7 +156,6 @@ html,body{
 .grabber{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.3)}
 .grabber-hint{font-size:.7rem;color:var(--sub);font-weight:600}
 
-/* Segmented Tabs */
 .seg{
   display:grid;grid-template-columns:1fr 1fr;gap:4px;
   background:rgba(255,255,255,.07);padding:4px;border-radius:16px;
@@ -182,7 +172,6 @@ html,body{
 .sheet-scroll{overflow-y:auto;flex:1;padding-right:2px}
 .sheet-scroll::-webkit-scrollbar{width:0}
 
-/* Free-Scale Zone Size Slider Box */
 .size-card{
   background:var(--card);border:1px solid var(--line);border-radius:20px;
   padding:12px 14px;margin-bottom:11px;
@@ -215,7 +204,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 }
 .chip.act{background:rgba(10,132,255,.24);border-color:var(--blue);color:#fff}
 
-/* Settings Groups */
 .group{
   background:var(--card);border:1px solid var(--line);border-radius:20px;
   overflow:hidden;margin-bottom:12px;
@@ -236,7 +224,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 .g-in.wide{width:175px}
 .g-in:focus{outline:none;border-color:var(--blue);background:rgba(10,132,255,.15)}
 
-/* CTA Buttons */
 .cta{
   width:100%;border:0;border-radius:18px;padding:15px 18px;
   font-size:1rem;font-weight:800;color:#fff;cursor:pointer;
@@ -249,7 +236,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 .cta.green{background:linear-gradient(135deg,#30d158,#16a34a);color:#031b0b;box-shadow:0 10px 28px rgba(48,209,88,.34)}
 .cta.red{background:linear-gradient(135deg,#ff453a,#dc2626);box-shadow:0 10px 28px rgba(255,69,58,.34)}
 
-/* Full-screen Pages (Lobby, Admin, End) */
 .page{
   position:fixed;inset:0;z-index:950;
   background:radial-gradient(circle at 50% 0%,#13192b 0%,#05070b 62%);
@@ -273,7 +259,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 .btn.red{background:var(--red);border-color:transparent}
 .btn.warn{background:var(--orange);color:#1f1200;border-color:transparent}
 
-/* Share Party Box (QR + Direct Link Share) */
 .share-showcase{
   background:linear-gradient(180deg,rgba(10,132,255,.15),rgba(24,29,40,.96));
   border:1px solid rgba(10,132,255,.35);
@@ -290,7 +275,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
   border-radius:14px;font-size:.73rem;word-break:break-all;color:#cbd5e1;margin-top:12px;
   text-align:left;
 }
-/* QR code container */
 .qr-wrap{
   display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 10px;
 }
@@ -303,7 +287,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 .qr-box img,.qr-box canvas{display:block;border-radius:6px;margin:0 auto}
 .qr-hint{font-size:.72rem;color:var(--sub);font-weight:600}
 
-/* Player List Rows */
 .pr{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
   padding:11px 13px;border-radius:16px;background:rgba(255,255,255,.045);margin-top:8px;
@@ -312,7 +295,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 .avb{width:38px;height:38px;border-radius:12px;border:1px solid transparent;background:rgba(255,255,255,.06);font-size:1.15rem;cursor:pointer}
 .avb.sel{border-color:var(--blue);background:rgba(10,132,255,.25)}
 
-/* Live Game Map HUD */
 #v-map{position:fixed;inset:0;z-index:960}
 #map{position:absolute;inset:0;z-index:1}
 .hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:62px;z-index:900;pointer-events:none}.hud>*{pointer-events:auto}
@@ -344,12 +326,10 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 .chatlist{max-height:200px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin:10px 0;padding:10px;background:#0a0c10;border-radius:16px;border:1px solid var(--line)}
 .cmsg{padding:8px 11px;border-radius:12px;background:var(--card);font-size:.84rem}
 
-/* Pins: Own & Team = Blue (.pb), Enemies = Red (.pr2) */
 .pin{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.12rem;box-shadow:0 4px 16px rgba(0,0,0,.8)}
 .pb{background:#0a84ff;border:3px solid #dbeafe}
 .pr2{background:#ff453a;border:3px solid #fee2e2}
 
-/* Modals, Banners, Toast */
 .modal{
   position:fixed;inset:0;z-index:2200;background:rgba(0,0,0,.82);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -372,7 +352,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 </style>
 </head>
 <body>
-<!-- Clean Animated Fortnite-Style Storm Hatching -->
 <svg width="0" height="0" style="position:absolute;pointer-events:none">
  <defs>
   <pattern id="stormHatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -388,7 +367,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 <div id="bBound" class="ban hidden">⚠️ STURM / GRENZVERLETZUNG! Zurück in die Zone: <span id="bCnt">05:00</span></div>
 <div id="toast"></div>
 
-<!-- TOP FLOATING BAR -->
 <div class="topbar">
  <div class="brand-pill"><span class="dot-live"></span> MANHUNT</div>
  <div style="display:flex;gap:8px">
@@ -397,7 +375,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  </div>
 </div>
 
-<!-- 1. HOME SCREEN -->
 <section id="v-home" class="app-shell">
  <div id="pickMap" class="bg-map dark-tiles"></div>
 
@@ -423,11 +400,10 @@ input[type="range"].z-slider::-webkit-slider-thumb{
    <button type="button" id="tabJoin">Beitreten</button>
   </div>
 
-  <!-- TAB: CREATE -->
   <div id="paneCreate" class="sheet-scroll">
    <div class="size-card">
     <div class="size-top">
-     <b>📐 Zonen-Größe frei wählen</b>
+     <b>📐 Zonen-Größe frei wählen (Viereck)</b>
      <div class="size-val">
       <input id="cZ" type="number" min="30" max="50000" step="10" value="600">
       <span>m</span>
@@ -473,7 +449,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
    </div>
   </div>
 
-  <!-- TAB: JOIN -->
   <div id="paneJoin" class="sheet-scroll hidden">
    <div class="group">
     <div class="g-row">
@@ -492,7 +467,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  </div>
 </section>
 
-<!-- 2. PARTY LOBBY & DIRECT SHARE BUTTON (QR + LINK) -->
 <section id="v-lobby" class="page hidden">
  <div class="page-inner">
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
@@ -508,7 +482,7 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 
   <div class="card share-showcase" style="text-align:center">
    <h3 style="margin:0 0 4px">🔗 Freunde in deine Party einladen</h3>
-   <p style="color:var(--sub);font-size:.82rem;margin:0 0 6px">Scanne den QR-Code oder tippe auf <b>Teilen</b> – wer auf den Link klickt, kommt direkt in deine Party!</p>
+   <p style="color:var(--sub);font-size:.82rem;margin:0 0 6px">QR-Code scannen oder Link öffnen – landet direkt beim <b>Beitreten</b> eines bestehenden Games.</p>
    <div class="party-id-badge" id="partyRoomCode">MH-000000</div>
 
    <div class="qr-wrap">
@@ -522,7 +496,7 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 
    <div class="row" style="justify-content:center;margin-top:10px">
     <button type="button" class="btn sm" id="bCopyCode">📋 Link kopieren</button>
-    <button type="button" class="btn sm" id="bHostCfg">🌐 Web-URL</button>
+    <button type="button" class="btn sm" id="bHostCfg">🌐 GitHub-URL</button>
    </div>
    <div class="pill" id="lUrl"></div>
   </div>
@@ -544,7 +518,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  </div>
 </section>
 
-<!-- 3. ADMIN PANEL -->
 <section id="v-admin" class="page hidden">
  <div class="page-inner">
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
@@ -581,7 +554,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  </div>
 </section>
 
-<!-- 4. LIVE GAME MAP -->
 <section id="v-map" class="hidden">
  <div id="map" class="dark-tiles"></div>
  <div class="hud">
@@ -619,7 +591,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  </div>
 </section>
 
-<!-- 5. END SCREEN -->
 <section id="v-end" class="page hidden">
  <div class="page-inner">
   <div class="card" style="text-align:center">
@@ -634,11 +605,10 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  </div>
 </section>
 
-<!-- MODALS -->
 <div id="zModal" class="modal hidden">
  <div class="card">
   <div class="row" style="justify-content:space-between">
-   <h3 style="margin:0">🌍 Spielzone wählen</h3>
+   <h3 style="margin:0">🌍 Spielzone wählen (Viereck)</h3>
    <div style="display:flex;gap:6px">
     <button type="button" class="btn sm" id="mZSat">🛰️</button>
     <button type="button" class="btn sm" id="mZClose">✕</button>
@@ -654,11 +624,11 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 
 <div id="hostModal" class="modal hidden">
  <div class="card">
-  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">🌐 Web-Adresse für Party-Links</h3><button type="button" class="btn sm" id="hostClose">✕</button></div>
-  <p style="color:var(--sub);font-size:.83rem;margin:0 0 10px">Wenn du diese HTML-Datei online hochgeladen hast (z. B. GitHub Pages, Netlify, Vercel), trage hier die Adresse ein, damit der geteilte Link direkt die Website öffnet:</p>
-  <input id="customHost" placeholder="https://dein-name.github.io/manhunt.html" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0a0c10;color:#fff;margin-bottom:10px">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 style="margin:0">🌐 GitHub-Pages-URL für Party-Links</h3><button type="button" class="btn sm" id="hostClose">✕</button></div>
+  <p style="color:var(--sub);font-size:.83rem;margin:0 0 10px">Leer lassen, wenn du die Seite schon über GitHub Pages geöffnet hast (wird automatisch erkannt), oder trage hier deine <code>https://...github.io/...</code>-Adresse ein:</p>
+  <input id="customHost" placeholder="https://dein-name.github.io/manhunt/index.html" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0a0c10;color:#fff;margin-bottom:10px">
   <div class="row">
-   <button type="button" class="btn" style="flex:1" id="hostReset">Standard-Link</button>
+   <button type="button" class="btn" style="flex:1" id="hostReset">Automatisch</button>
    <button type="button" class="btn blue" style="flex:2" id="hostSave">Speichern</button>
   </div>
  </div>
@@ -668,9 +638,6 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (()=>{
-// =========================================================================
-// AUTOMATIC FULLSCREEN & IMMEDIATE LIVE GPS
-// =========================================================================
 function enterFullscreen(){
   const el=document.documentElement;
   if(document.fullscreenElement||document.webkitFullscreenElement)return;
@@ -690,9 +657,6 @@ window.addEventListener("DOMContentLoaded",()=>{
 window.addEventListener("load",enterFullscreen);
 ["pointerdown","touchstart","click","keydown"].forEach(ev=>window.addEventListener(ev,enterFullscreen,{once:true,passive:true}));
 
-// =========================================================================
-// APP CORE
-// =========================================================================
 const $=id=>document.getElementById(id),KEY="manhunt_v9",HOST_KEY="manhunt_custom_host";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ITEMS=[["team_radar","Team Radar","📡","hr",300,420,1,"Zeigt Gegner kurz exakt."],["fuzzy_radar","Ungenaues Radar","⭕","r",180,240,1,"Sucher sehen dich nur als Kreis."],["scanner","Scanner","🔎","hr",45,120,1,"Kurzer Gegner-Scan."],["ghost_mode","Ghost Mode","👻","hr",90,240,2,"Unsichtbar für Gegner."],["radar_boost","Radar Boost","⚡","hr",120,180,2,"Verlängert deine aktiven Items."],["team_info","Team-Info","👥","hr",60,60,0,"Zeigt Lebende/Tote."],["position_hint","Positionshinweis","🧭","hr",60,150,1,"Hinweis auf Gegnerposition."],["extra_radar","Extra Radar","🛰️","hr",40,150,2,"Zusätzliche Radarabfrage."],["ping_radar","Ping Radar","📶","hr",25,90,1,"Kurzer Radar-Ping."],["radar_shield","Radar-Schutz","🛡️","hr",120,240,2,"Schützt vor Ortung."],["trail_scanner","Spuren-Scanner","🦶","h",50,150,3,"Zeigt Spuren von Läufern."],["team_ping","Team-Ping","📍","hr",45,20,0,"Marker mit Nachricht fürs Team."],["radar_jammer","Radar-Störung","🌪️","hr",75,240,3,"Gegner sehen dein Team nur ungenau."],["scan_pulse","Scan-Impuls","💓","hr",20,110,2,"Einmaliger Impuls."],["emergency_ping","Notfall-Ping","🚨","hr",60,45,0,"Notfall-Standort ans Team."],["map_marker","Kartenmarker","🚩","hr",180,10,0,"Team-Marker setzen."],["radar_extension","Radar-Verlängerung","⏱️","hr",90,180,3,"Verlängert aktive Items."],["last_known_pos","Letzte Position","🕒","hr",45,120,1,"Letzte bekannte Gegnerposition."]].map(([key,name,icon,t,dur,cd,km,desc])=>({key,name,icon,teams:t,dur,cd,km,desc}));
@@ -702,7 +666,7 @@ const now=()=>Date.now()/1000,fmt=s=>{s=Math.max(0,Math.floor(s||0));return Stri
 const rid=p=>p+Math.random().toString(36).slice(2,8).toUpperCase();
 
 let S=load(),map,street,sat,satOn=false,zoneL,pL,eL,gpsId=null,me0=null,wake=null,lastKill=0,lastScreen="",selAv=AV[0];
-let pickMap,pickPoly,pickStormPoly,pickPin,pickCorners=[],pickUserMarker=null,pickUserAcc=null,pickSatOn=false,pickStreet,pickSat,pickCenter={lat:47.2,lng:9.8},hasUserPicked=false;
+let pickMap,pickPoly,pickStormPoly,pickPin,pickCorners=[],pickUserMarker=null,pickSatOn=false,pickStreet,pickSat,pickCenter={lat:47.2,lng:9.8},hasUserPicked=false;
 let mMap,mPoly,mStormPoly,mPin,mUserMarker=null,mSatOn=false,mStreet,mSat,mCenter={lat:47.2,lng:9.8};
 
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{},gid:null,pid:null}}catch(_){return{games:{},gid:null,pid:null}}}
@@ -716,25 +680,36 @@ function log(g,m){g.logs.push({t:now(),m});g.logs=g.logs.slice(-80)}
 function buzz(p){navigator.vibrate&&navigator.vibrate(p)}
 function hav(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dp=r(c-a),dl=r(d-b),x=Math.sin(dp/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function inPoly(la,ln,P){if(!P||P.length<3)return true;let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[yi,xi]=P[i],[yj,xj]=P[j];if((yi>la)!==(yj>la)&&ln<(xj-xi)*(la-yi)/((yj-yi)||1e-12)+xi)ins=!ins}return ins}
-function box(lat,lng,r){const dl=r/111320,dn=r/(111320*Math.cos(lat*Math.PI/180));return[[lat+dl,lng-dn],[lat+dl,lng+dn],[lat-dl,lng+dn],[lat-dl,lng+dn]]}
+
+// Viereck (4 Ecken im Uhrzeigersinn: NW -> NO -> SO -> SW)
+function box(lat,lng,r){
+  const rad=Math.max(30,+r||600);
+  const cosLat=Math.max(0.05,Math.cos(lat*Math.PI/180));
+  const dl=rad/111320;
+  const dn=rad/(111320*cosLat);
+  return[
+    [lat+dl,lng-dn],
+    [lat+dl,lng+dn],
+    [lat-dl,lng+dn],
+    [lat-dl,lng-dn]
+  ];
+}
 function polyCenter(P){if(!P||!P.length)return null;return{lat:P.reduce((s,p)=>s+p[0],0)/P.length,lng:P.reduce((s,p)=>s+p[1],0)/P.length}}
 
-// =========================================================================
-// CLEAN ANIMATED STORM OVERLAY
-// =========================================================================
 const WORLD_OUTER=[[85,-180],[85,180],[-85,180],[-85,-180]];
-function makeStormRings(zoneCoords){return[WORLD_OUTER,zoneCoords]}
+function makeStormRings(zoneCoords){
+  const rect=Array.isArray(zoneCoords)&&zoneCoords.length===4?zoneCoords:box(pickCenter.lat,pickCenter.lng,600);
+  return[WORLD_OUTER,rect];
+}
 function applyStormStyle(polyLayer){
   const el=polyLayer&&polyLayer.getElement&&polyLayer.getElement();
   if(el){
     el.setAttribute("fill","url(#stormHatch)");
     el.setAttribute("fill-opacity","1");
+    el.setAttribute("fill-rule","evenodd");
   }
 }
 
-// =========================================================================
-// DIRECT SHAREABLE PARTY LINK (QR + CLICKABLE LINK)
-// =========================================================================
 function encodeCompactCode(g){
   const c=polyCenter(g.s.zone)||pickCenter;
   return `MH1|${g.id}|${(g.name||"Manhunt").slice(0,22).replace(/\|/g,"")}|${c.lat.toFixed(5)}|${c.lng.toFixed(5)}|${g.s.zoneR||600}|${g.s.hunters}|${g.s.min}|${g.s.killR||5}|${g.s.hideSec??300}`;
@@ -761,16 +736,13 @@ function decodeCompactCode(raw){
 function buildShareInfo(g){
   const code=encodeCompactCode(g);
   const custom=(localStorage.getItem(HOST_KEY)||"").trim();
-  let base=location.href.split("#")[0].split("?")[0];
-  if(!base||base==="null"||location.protocol==="about:")base="https://manhunt.app/index.html";
+  const base=(location.href||"").split("#")[0].split("?")[0];
   const hostUrl=/^https?:\/\//i.test(custom)?custom.split("#")[0].split("?")[0]:base;
-  const url=`${hostUrl}?c=${encodeURIComponent(code)}`;
+  // Link öffnet direkt den Beitreten-Bereich (#join) mit dem Party-Code (?c=...)
+  const url=`${hostUrl}?c=${encodeURIComponent(code)}#join`;
   return{code,fullLink:url};
 }
 
-// =========================================================================
-// WORKING QR CODE RENDERER (qrcodejs)
-// =========================================================================
 let _qrLastUrl=null;
 function renderQR(url){
   const el=$("qrcode");
@@ -781,7 +753,7 @@ function renderQR(url){
       el.innerHTML='<small style="color:#333;font-size:.75rem;padding:16px;text-align:center">QR-Code wird geladen…</small>';
       setTimeout(()=>renderQR(url),200);
     }else{
-      el.innerHTML='<small style="color:#b91c1c;font-size:.75rem;padding:16px;text-align:center">QR-Bibliothek nicht erreichbar.<br>Bitte Link unten teilen.</small>';
+      el.innerHTML='<small style="color:#b91c1c;font-size:.75rem;padding:16px;text-align:center">QR-Bibliothek nicht geladen.<br>Bitte Link unten teilen.</small>';
     }
     return;
   }
@@ -827,11 +799,8 @@ function act(a){const g=G(),me=ME(g);if(!g||!me||!me.adm)return;const t=now();
  else if(a==="resume"&&g.status==="paused"){g.pausedSum+=t-g.paused;g.paused=null;g.status="active";log(g,"Fortgesetzt.")}
  else if(a==="finish"){g.status="finished";log(g,"Spiel beendet.")}
  save()}
-function setZone(lat,lng,r){const g=G();if(!g)return;const rad=Math.max(30,r||+$("aZr").value||600);g.s.zoneR=rad;g.s.zone=box(lat,lng,rad);log(g,`Spielzone aktualisiert (${rad} m).`);save();toast(`📐 Zone gespeichert (${rad} m)`)}
+function setZone(lat,lng,r){const g=G();if(!g)return;const rad=Math.max(30,r||+$("aZr").value||600);g.s.zoneR=rad;g.s.zone=box(lat,lng,rad);log(g,`Spielzone aktualisiert (${rad} m Viereck).`);save();toast(`📐 Zone gespeichert (${rad} m)`)}
 
-// =========================================================================
-// HOME FULLSCREEN MAP
-// =========================================================================
 function updateUserBeaconOnPickMap(){
   if(!pickMap)return;
   const b=box(pickCenter.lat,pickCenter.lng,Math.max(30,+$("cZ").value||600));
@@ -922,7 +891,6 @@ function updatePick(lat,lng,r,fit){
  updateUserBeaconOnPickMap();
 }
 
-// Admin Modal Map Picker
 function openAdminPicker(){
  const g=G();if(!g)return;
  $("zModal").classList.remove("hidden");
@@ -965,7 +933,6 @@ function syncModalZone(lat,lng,r,fit){
  }
 }
 
-// GPS
 function gps(centerPick){
  if(!navigator.geolocation){$("bGps").classList.remove("hidden");return}
  if(centerPick){
@@ -993,7 +960,6 @@ function onPos(lat,lng,acc){
  checkKills(g);save();
 }
 
-// Items
 function useItem(k){const g=G(),me=ME(g);if(!g||!me||me.st!=="active"||g.status!=="active")return;const it=ITEMS.find(x=>x.key===k),s=me.inv[k],t=now();if(me.team==="hunter"&&hiding(g))return toast("⛔ Items in Versteckphase gesperrt");if(!s||s.c<=0||s.cd>t)return;
  s.c--;s.cd=t+it.cd;g.fx.push({src:me.id,team:me.team,key:k,exp:t+it.dur});
  if(["team_ping","emergency_ping","map_marker"].includes(k)&&me.lat!==null)g.marks.push({by:me.name,team:me.team,sym:it.icon,msg:($("pMsg").value||"").trim()||(k==="emergency_ping"?"🚨 NOTFALL!":k==="team_ping"?"Hier suchen!":"Marker"),lat:me.lat,lng:me.lng,exp:t+it.dur});
@@ -1001,7 +967,6 @@ function useItem(k){const g=G(),me=ME(g);if(!g||!me||me.st!=="active"||g.status!
  if(k==="team_info"){const r=g.players.filter(p=>p.team==="runner"&&p.st==="active").length;toast(`👥 ${r} Läufer aktiv · ${g.players.filter(p=>p.st==="dead").length} tot`)}
  log(g,`${me.name} aktivierte ${it.name}.`);buzz(60);save()}
 
-// Live Map
 function ensureMap(){if(map)return;const g=G();const c=(g&&polyCenter(g.s.zone))||me0||pickCenter;map=L.map("map",{zoomControl:false}).setView([c.lat,c.lng],15);
  street=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(map);
  sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19});
@@ -1010,9 +975,10 @@ function pin(p,cls,tag){return L.marker([p.lat,p.lng],{icon:L.divIcon({className
 
 function overlays(){if(!map)return;const g=G(),me=ME(g);zoneL.clearLayers();pL.clearLayers();eL.clearLayers();if(!g||!me)return;
  if(g.s.zone){
-  const storm=L.polygon(makeStormRings(g.s.zone),{stroke:false,fillColor:"#c026d3",fillOpacity:.22,interactive:false}).addTo(zoneL);
+  const rect=g.s.zone.length===4?g.s.zone:box((polyCenter(g.s.zone)||pickCenter).lat,(polyCenter(g.s.zone)||pickCenter).lng,g.s.zoneR||600);
+  const storm=L.polygon(makeStormRings(rect),{stroke:false,fillColor:"#c026d3",fillOpacity:.22,interactive:false}).addTo(zoneL);
   applyStormStyle(storm);
-  L.polygon(g.s.zone,{color:"#e879f9",weight:3.5,fill:false,interactive:false,className:"zone-neon-border"}).addTo(zoneL);
+  L.polygon(rect,{color:"#e879f9",weight:3.5,fill:false,interactive:false,className:"zone-neon-border"}).addTo(zoneL);
  }
  const t=now(),fx=g.fx.filter(e=>e.exp>t),tk=g.radarTick>0&&t-g.radarTick<=Math.max(25,g.s.radarEvery*.25);
  const live=team=>fx.some(e=>e.team===team&&RADAR.includes(e.key));
@@ -1033,7 +999,6 @@ function overlays(){if(!map)return;const g=G(),me=ME(g);zoneL.clearLayers();pL.c
  if(me.team==="hunter"&&fx.some(e=>e.src===me.id&&e.key==="trail_scanner"))g.players.filter(p=>p.team==="runner"&&p.trail).forEach(p=>p.trail.forEach(([a,b])=>L.circleMarker([a,b],{radius:3,color:"#ff453a"}).addTo(eL)));
  g.marks.filter(m=>m.exp>t&&m.team===me.team).forEach(m=>L.marker([m.lat,m.lng],{icon:L.divIcon({className:"",html:`<div class="pin pb">${m.sym}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).bindPopup(`<b>${esc(m.msg)}</b><br>von ${esc(m.by)}`).addTo(eL))}
 
-// Navigation & Rendering
 function show(id){if(lastScreen===id)return;lastScreen=id;["v-home","v-lobby","v-admin","v-map","v-end"].forEach(s=>$(s).classList.add("hidden"));$(id).classList.remove("hidden");
  if(id==="v-home"){initPickMap();setTimeout(()=>pickMap&&pickMap.invalidateSize(),100)}
  if(id==="v-map"){ensureMap();setTimeout(()=>{map.invalidateSize();overlays()},120)}}
@@ -1047,7 +1012,6 @@ function render(){
  $("lId").textContent=g.id;$("lName").textContent=g.name;$("partyRoomCode").textContent=g.id;$("lUrl").textContent=sh.fullLink;$("lCnt").textContent=roster.length;$("lZoneInfo").textContent=`Zone ${g.s.zoneR||600} m`;
  $("lAdm").classList.toggle("hidden",!me.adm);$("mAdm").classList.toggle("hidden",!me.adm);
 
- // Render working QR code for the share link
  renderQR(sh.fullLink);
 
  $("lList").innerHTML=roster.map(p=>`<div class="pr"><span>${esc(p.av)} <b>${esc(p.name)}</b> <small style="color:var(--sub)">${p.team==="hunter"?"🔵 Sucher":p.team==="runner"?"🟢 Läufer":"⏳ offen"}</small></span>${me.adm&&p.id!==me.id?`<button class="btn red sm" data-kick="${p.id}">✕</button>`:""}</div>`).join("");
@@ -1078,7 +1042,6 @@ function renderAdmin(g,roster,alive,runners,rem){$("aName").textContent=g.name;[
  $("aList").innerHTML=roster.map(p=>`<div class="pr"><span>${esc(p.av)} <b>${esc(p.name)}</b> <small style="color:var(--sub)">${p.team||"Lobby"} · ${p.st==="dead"?"☠️":p.st} · ${(p.dist/1000).toFixed(2)} km</small></span><span>${p.team==="runner"&&p.st==="active"?`<button class="btn red sm" data-kill="${p.id}">Tot</button> `:""}${p.st!=="active"&&!p.adm?`<button class="btn sm" data-rev="${p.id}">Beleben</button>`:""}</span></div>`).join("");
  $("aLog").innerHTML=g.logs.slice().reverse().map(l=>`[${new Date(l.t*1000).toLocaleTimeString()}] ${esc(l.m)}`).join("<br>")}
 
-// Setup Avatars & Home Tabs & Sheet Expansion
 $("avPick").innerHTML=AV.map((a,i)=>`<button type="button" class="avb ${i===0?"sel":""}" data-av="${a}">${a}</button>`).join("");
 $("customHost").value=localStorage.getItem(HOST_KEY)||"";
 
@@ -1097,7 +1060,7 @@ function switchTab(mode){
  if(!isC)setSheetExpanded(true);
 }
 
-// Helper to join a party directly
+// Tritt nur einem bestehenden Spielraum bei (erstellt KEIN eigenes neues Spiel als Admin)
 function joinParty(raw,playerName){
  const info=decodeCompactCode(raw);
  const id=(info&&info.i?info.i:String(raw||"").trim()).toUpperCase();
@@ -1113,17 +1076,14 @@ function joinParty(raw,playerName){
  let dn=cleanName,i=2;
  const used=new Set(g.players.filter(p=>p.st!=="left").map(p=>p.name.toLowerCase()));
  while(used.has(dn.toLowerCase()))dn=`${cleanName} #${i++}`;
- const isFirst=g.players.length===0;
- const p=newPlayer(dn,isFirst,selAv);
- if(isFirst)g.admin=p.id;
+ const p=newPlayer(dn,false,selAv);
  p.st=g.status==="active"?"active":"lobby";
  if(g.status==="active"){p.team="runner";ensureInv(p)}
- g.players.push(p);log(g,`${dn} ist beigetreten.`);
+ g.players.push(p);log(g,`${dn} ist dem Spiel beigetreten.`);
  S.gid=id;S.pid=p.id;gps(false);lastScreen="";save();
  return true;
 }
 
-// Events
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=G(),me=ME(g);
  if(b.dataset.av){selAv=b.dataset.av;document.querySelectorAll("#avPick .avb").forEach(x=>x.classList.toggle("sel",x===b));return}
  if(b.dataset.zr){updatePick(null,null,+b.dataset.zr,true);return}
@@ -1156,8 +1116,8 @@ on("mZSave",()=>{const r=+$("mZRange").value||600;$("aZr").value=r;setZone(mCent
 
 on("bHostCfg",()=>$("hostModal").classList.remove("hidden"));
 on("hostClose",()=>$("hostModal").classList.add("hidden"));
-on("hostReset",()=>{localStorage.removeItem(HOST_KEY);$("customHost").value="";_qrLastUrl=null;$("hostModal").classList.add("hidden");render();toast("Standard-Link aktiv")});
-on("hostSave",()=>{localStorage.setItem(HOST_KEY,$("customHost").value.trim());_qrLastUrl=null;$("hostModal").classList.add("hidden");render();toast("✅ Web-URL gespeichert")});
+on("hostReset",()=>{localStorage.removeItem(HOST_KEY);$("customHost").value="";_qrLastUrl=null;$("hostModal").classList.add("hidden");render();toast("Automatische URL aktiv")});
+on("hostSave",()=>{localStorage.setItem(HOST_KEY,$("customHost").value.trim());_qrLastUrl=null;$("hostModal").classList.add("hidden");render();toast("✅ GitHub-URL gespeichert")});
 
 on("bCreate",()=>{const n=$("cName").value.trim(),a=$("cAdmin").value.trim();if(!n||!a)return toast("Bitte Spielname und Name eingeben");
  const zr=Math.max(30,+$("cZ").value||600),hs=Math.max(0,(+$("cHide").value||0)*60),kr=Math.max(1,+$("cKill").value||5);
@@ -1172,19 +1132,18 @@ on("bJoin",()=>{
  if(!joinParty(raw,n))toast("Party nicht gefunden – prüfe Link oder Code!");
 });
 
-// Direct Share Button (QR + clickable link)
 on("bShare",async()=>{
  const g=G();if(!g)return;const sh=buildShareInfo(g);
- const shareText=`Komm in meine MANHUNT-Party "${g.name}" (${g.id}):`;
+ const shareText=`Tritt meinem MANHUNT-Game "${g.name}" (${g.id}) bei:`;
  if(navigator.share){
   try{
-   await navigator.share({title:`Manhunt: ${g.name}`,text:shareText,url:sh.fullLink});
+   await navigator.share({title:`Manhunt beitreten: ${g.name}`,text:shareText,url:sh.fullLink});
    return;
   }catch(_){}
  }
- navigator.clipboard&&navigator.clipboard.writeText(`${shareText}\n${sh.fullLink}`).then(()=>toast("📤 Party-Link kopiert!"));
+ navigator.clipboard&&navigator.clipboard.writeText(`${shareText}\n${sh.fullLink}`).then(()=>toast("📤 Beitritts-Link kopiert!"));
 });
-on("bCopyCode",()=>{const g=G();if(!g)return;navigator.clipboard&&navigator.clipboard.writeText(buildShareInfo(g).fullLink).then(()=>toast("📋 Party-Link kopiert"),()=>toast("Kopieren nicht möglich"))});
+on("bCopyCode",()=>{const g=G();if(!g)return;navigator.clipboard&&navigator.clipboard.writeText(buildShareInfo(g).fullLink).then(()=>toast("📋 Beitritts-Link kopiert"),()=>toast("Kopieren nicht möglich"))});
 on("bToMap",()=>{lastScreen="";show("v-map")});on("bHome",()=>{S.gid=null;S.pid=null;lastScreen="";save()});on("eHome",()=>{S.gid=null;S.pid=null;lastScreen="";save()});
 on("bShuf",()=>{const g=G();g&&(shuffle(g),save())});on("aShuf",()=>{const g=G();g&&(shuffle(g),save())});on("eRe",rematch);on("bStart",()=>act("start"));on("bAdm",()=>{lastScreen="";show("v-admin")});on("aBack",()=>{lastScreen="";show(G().status==="lobby"?"v-lobby":"v-map")});on("aMap",()=>{lastScreen="";show("v-map")});
 on("aSave",()=>{const g=G();if(!g)return;g.s.killR=Math.max(1,+$("aRad").value||5);g.s.hideSec=Math.max(0,(+$("aHide").value||0)*60);g.s.moveLimit=Math.max(20,+$("aMove").value||100);const zr=Math.max(30,+$("aZr").value||600),c=polyCenter(g.s.zone)||me0||pickCenter;g.s.zoneR=zr;g.s.zone=box(c.lat,c.lng,zr);log(g,`Regeln gespeichert.`);save();toast("💾 Gespeichert")});
@@ -1199,7 +1158,6 @@ on("cClose",()=>$("chatSheet").classList.add("hidden"));
 on("chatSend",()=>{const g=G(),me=ME(g),txt=$("chatIn").value.trim();if(!g||!me||!txt)return;g.chat=g.chat||[];g.chat.push({by:me.name,team:me.team,txt,t:now()});$("chatIn").value="";save()});
 on("mAdm",()=>{lastScreen="";show("v-admin")});on("mLob",()=>{lastScreen="";show("v-lobby")});
 
-// Tick
 setInterval(()=>{const g=G(),me=ME(g);if(!g||!me)return;const t=now();let ch=false;
  if(g.status==="active"){if(me.adm&&remain(g)<=0){g.status="finished";log(g,"Zeit abgelaufen – Spiel beendet.");ch=true}
   if(me.adm&&hiding(g))g.radarTick=t;else if(me.adm&&t-g.radarTick>=g.s.radarEvery){g.radarTick=t;ch=true}
@@ -1208,18 +1166,22 @@ setInterval(()=>{const g=G(),me=ME(g);if(!g||!me)return;const t=now();let ch=fal
  if(me.st==="dead"&&t-lastKill>5&&lastKill!==-1){lastKill=-1;buzz([500,150,500]);const f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),1000);toast("☠️ Du bist raus!")}else if(me.st!=="dead")lastKill=0;
  ch?save():render()},1000);
 
-// Auto-Join directly into the party when someone clicks the shared link!
+// QR-Code / Link öffnet gezielt den Beitreten-Bereich (#join) und tritt dem bestehenden Game bei
 const sp=new URLSearchParams(location.search);
 const incoming=sp.get("c")||sp.get("party")||sp.get("join");
-if(incoming){
-  const info=decodeCompactCode(incoming);
-  const autoName=`Spieler_${Math.floor(100+Math.random()*900)}`;
-  if(joinParty(incoming,autoName)){
-    try{history.replaceState(null,"",location.pathname)}catch(_){}
-    toast(`🎉 Direkt in Party "${info&&info.n?info.n:autoName}" beigetreten!`);
-  }else{
-    switchTab("join");
-    $("jId").value=incoming;
+if(incoming||location.hash==="#join"){
+  switchTab("join");
+  if(incoming){
+    const info=decodeCompactCode(incoming);
+    $("jId").value=info&&info.i?info.i:incoming;
+    const autoName=`Spieler_${Math.floor(100+Math.random()*900)}`;
+    if(joinParty(incoming,autoName)){
+      try{history.replaceState(null,"",location.pathname+"#join")}catch(_){}
+      toast(`🎉 Game "${info&&info.n?info.n:autoName}" beigetreten!`);
+    }else{
+      $("jName").focus();
+      toast("Gib deinen Namen ein, um dem Game beizutreten.");
+    }
   }
 }
 render();
