@@ -120,7 +120,7 @@ html,body{
   position:fixed;left:14px;top:max(64px,calc(env(safe-area-inset-top) + 52px));z-index:850;
   background:rgba(15,18,26,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
   border:1px solid var(--line-hi);border-radius:20px;padding:10px 14px;
-  box-shadow:0 12px 32px rgba(0,0,0,.6);max-width:255px;
+  box-shadow:0 12px 32px rgba(0,0,0,.6);max-width:265px;
 }
 .zone-hud-pill b{display:block;font-size:.88rem;color:#fff;letter-spacing:-.01em}
 .zone-hud-pill span{display:block;font-size:.74rem;color:var(--sub);margin-top:2px}
@@ -139,7 +139,7 @@ html,body{
 
 .home-sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:900;
-  height:42vh;max-height:84vh;
+  height:44vh;max-height:84vh;
   background:var(--sheet);
   backdrop-filter:blur(36px) saturate(170%);-webkit-backdrop-filter:blur(36px) saturate(170%);
   border-top:1px solid var(--line-hi);
@@ -149,7 +149,7 @@ html,body{
   padding:8px 18px calc(16px + env(safe-area-inset-bottom));
   transition:height .28s cubic-bezier(.22,1,.36,1);
 }
-.home-sheet.expanded{height:76vh}
+.home-sheet.expanded{height:78vh}
 .grabber-zone{
   padding:4px 0 10px;cursor:pointer;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;
 }
@@ -379,7 +379,7 @@ input[type="range"].z-slider::-webkit-slider-thumb{
  <div id="pickMap" class="bg-map dark-tiles"></div>
 
  <div class="zone-hud-pill">
-  <b id="pInfo">Zone: 600 m (1.2 × 1.2 km)</b>
+  <b id="pInfo">Viereck · Zone: 600 m (1.2 × 1.2 km)</b>
   <span id="pCoord">Ziehe 🎯 Mitte oder weiße Ecken</span>
   <div id="pInBadge" class="in-badge wait">📍 Suche GPS-Standort...</div>
  </div>
@@ -403,7 +403,18 @@ input[type="range"].z-slider::-webkit-slider-thumb{
   <div id="paneCreate" class="sheet-scroll">
    <div class="size-card">
     <div class="size-top">
-     <b>📐 Zonen-Größe frei wählen (Viereck)</b>
+     <b>🔷 Zonen-Form (immer mittig)</b>
+     <button type="button" class="btn sm blue" id="bCenterMe">📍 Mich in die Mitte</button>
+    </div>
+    <div class="chips" id="shapePick" style="margin-bottom:10px">
+     <button type="button" class="chip act" data-shape="rect">▭ Viereck</button>
+     <button type="button" class="chip" data-shape="square">⬜ Quadrat</button>
+     <button type="button" class="chip" data-shape="circle">⭕ Kreis</button>
+     <button type="button" class="chip" data-shape="hex">⬡ Sechseck</button>
+    </div>
+
+    <div class="size-top">
+     <b>📐 Zonen-Größe frei wählen</b>
      <div class="size-val">
       <input id="cZ" type="number" min="30" max="50000" step="10" value="600">
       <span>m</span>
@@ -608,7 +619,7 @@ input[type="range"].z-slider::-webkit-slider-thumb{
 <div id="zModal" class="modal hidden">
  <div class="card">
   <div class="row" style="justify-content:space-between">
-   <h3 style="margin:0">🌍 Spielzone wählen (Viereck)</h3>
+   <h3 style="margin:0">🌍 Spielzone wählen</h3>
    <div style="display:flex;gap:6px">
     <button type="button" class="btn sm" id="mZSat">🛰️</button>
     <button type="button" class="btn sm" id="mZClose">✕</button>
@@ -657,20 +668,21 @@ window.addEventListener("DOMContentLoaded",()=>{
 window.addEventListener("load",enterFullscreen);
 ["pointerdown","touchstart","click","keydown"].forEach(ev=>window.addEventListener(ev,enterFullscreen,{once:true,passive:true}));
 
-const $=id=>document.getElementById(id),KEY="manhunt_v9",HOST_KEY="manhunt_custom_host";
+const $=id=>document.getElementById(id),KEY="manhunt_v10",HOST_KEY="manhunt_custom_host";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ITEMS=[["team_radar","Team Radar","📡","hr",300,420,1,"Zeigt Gegner kurz exakt."],["fuzzy_radar","Ungenaues Radar","⭕","r",180,240,1,"Sucher sehen dich nur als Kreis."],["scanner","Scanner","🔎","hr",45,120,1,"Kurzer Gegner-Scan."],["ghost_mode","Ghost Mode","👻","hr",90,240,2,"Unsichtbar für Gegner."],["radar_boost","Radar Boost","⚡","hr",120,180,2,"Verlängert deine aktiven Items."],["team_info","Team-Info","👥","hr",60,60,0,"Zeigt Lebende/Tote."],["position_hint","Positionshinweis","🧭","hr",60,150,1,"Hinweis auf Gegnerposition."],["extra_radar","Extra Radar","🛰️","hr",40,150,2,"Zusätzliche Radarabfrage."],["ping_radar","Ping Radar","📶","hr",25,90,1,"Kurzer Radar-Ping."],["radar_shield","Radar-Schutz","🛡️","hr",120,240,2,"Schützt vor Ortung."],["trail_scanner","Spuren-Scanner","🦶","h",50,150,3,"Zeigt Spuren von Läufern."],["team_ping","Team-Ping","📍","hr",45,20,0,"Marker mit Nachricht fürs Team."],["radar_jammer","Radar-Störung","🌪️","hr",75,240,3,"Gegner sehen dein Team nur ungenau."],["scan_pulse","Scan-Impuls","💓","hr",20,110,2,"Einmaliger Impuls."],["emergency_ping","Notfall-Ping","🚨","hr",60,45,0,"Notfall-Standort ans Team."],["map_marker","Kartenmarker","🚩","hr",180,10,0,"Team-Marker setzen."],["radar_extension","Radar-Verlängerung","⏱️","hr",90,180,3,"Verlängert aktive Items."],["last_known_pos","Letzte Position","🕒","hr",45,120,1,"Letzte bekannte Gegnerposition."]].map(([key,name,icon,t,dur,cd,km,desc])=>({key,name,icon,teams:t,dur,cd,km,desc}));
 const RADAR=["team_radar","extra_radar","scan_pulse","ping_radar","scanner","position_hint","last_known_pos","trail_scanner"];
 const AV=["⚡","🥷","🏃","🎯","🐺","🔥","🕶️","🦅","🧭","🦊"];
+const SHAPE_NAMES={rect:"Viereck",square:"Quadrat",circle:"Kreis",hex:"Sechseck"};
 const now=()=>Date.now()/1000,fmt=s=>{s=Math.max(0,Math.floor(s||0));return String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
 const rid=p=>p+Math.random().toString(36).slice(2,8).toUpperCase();
 
-let S=load(),map,street,sat,satOn=false,zoneL,pL,eL,gpsId=null,me0=null,wake=null,lastKill=0,lastScreen="",selAv=AV[0];
-let pickMap,pickPoly,pickStormPoly,pickPin,pickCorners=[],pickUserMarker=null,pickSatOn=false,pickStreet,pickSat,pickCenter={lat:47.2,lng:9.8},hasUserPicked=false;
-let mMap,mPoly,mStormPoly,mPin,mUserMarker=null,mSatOn=false,mStreet,mSat,mCenter={lat:47.2,lng:9.8};
+let S=load(),map,street,sat,satOn=false,zoneL,pL,eL,gpsId=null,me0=null,wake=null,lastKill=0,lastScreen="",selAv=AV[0],selShape="rect";
+let pickMap,pickPoly,pickStormLayers=[],pickPin,pickCorners=[],pickUserMarker=null,pickSatOn=false,pickStreet,pickSat,pickCenter={lat:47.2,lng:9.8},hasUserPicked=false;
+let mMap,mPoly,mStormLayers=[],mPin,mUserMarker=null,mSatOn=false,mStreet,mSat,mCenter={lat:47.2,lng:9.8};
 
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{games:{},gid:null,pid:null}}catch(_){return{games:{},gid:null,pid:null}}}
-const bc="BroadcastChannel"in window?new BroadcastChannel("manhunt9"):null;
+const bc="BroadcastChannel"in window?new BroadcastChannel("manhunt10"):null;
 if(bc)bc.onmessage=()=>{S=load();render()};
 addEventListener("storage",e=>{if(e.key===KEY){S=load();render()}});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}bc&&bc.postMessage(1);render()}
@@ -681,12 +693,29 @@ function buzz(p){navigator.vibrate&&navigator.vibrate(p)}
 function hav(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dp=r(c-a),dl=r(d-b),x=Math.sin(dp/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
 function inPoly(la,ln,P){if(!P||P.length<3)return true;let ins=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[yi,xi]=P[i],[yj,xj]=P[j];if((yi>la)!==(yj>la)&&ln<(xj-xi)*(la-yi)/((yj-yi)||1e-12)+xi)ins=!ins}return ins}
 
-// Viereck (4 Ecken im Uhrzeigersinn: NW -> NO -> SO -> SW)
-function box(lat,lng,r){
+// Erzeugt immer ein exakt mittiges Viereck (4 Ecken: NW -> NO -> SO -> SW) oder gewünschte Form
+function makeShapeCoords(lat,lng,r,shape){
   const rad=Math.max(30,+r||600);
   const cosLat=Math.max(0.05,Math.cos(lat*Math.PI/180));
   const dl=rad/111320;
   const dn=rad/(111320*cosLat);
+  if(shape==="circle"){
+    const pts=[];
+    for(let i=0;i<36;i++){
+      const ang=(i/36)*Math.PI*2;
+      pts.push([lat+Math.sin(ang)*dl,lng+Math.cos(ang)*dn]);
+    }
+    return pts;
+  }
+  if(shape==="hex"){
+    const pts=[];
+    for(let i=0;i<6;i++){
+      const ang=(i/6)*Math.PI*2;
+      pts.push([lat+Math.sin(ang)*dl,lng+Math.cos(ang)*dn]);
+    }
+    return pts;
+  }
+  // "rect" und "square": 4 saubere Eckpunkte im Uhrzeigersinn (NW, NO, SO, SW)
   return[
     [lat+dl,lng-dn],
     [lat+dl,lng+dn],
@@ -694,25 +723,35 @@ function box(lat,lng,r){
     [lat-dl,lng-dn]
   ];
 }
+function box(lat,lng,r,shape){return makeShapeCoords(lat,lng,r,shape||selShape)}
 function polyCenter(P){if(!P||!P.length)return null;return{lat:P.reduce((s,p)=>s+p[0],0)/P.length,lng:P.reduce((s,p)=>s+p[1],0)/P.length}}
 
-const WORLD_OUTER=[[85,-180],[85,180],[-85,180],[-85,-180]];
-function makeStormRings(zoneCoords){
-  const rect=Array.isArray(zoneCoords)&&zoneCoords.length===4?zoneCoords:box(pickCenter.lat,pickCenter.lng,600);
-  return[WORLD_OUTER,rect];
-}
-function applyStormStyle(polyLayer){
-  const el=polyLayer&&polyLayer.getElement&&polyLayer.getElement();
-  if(el){
-    el.setAttribute("fill","url(#stormHatch)");
-    el.setAttribute("fill-opacity","1");
-    el.setAttribute("fill-rule","evenodd");
+// 4 saubere Sturm-Rechtecke rund um die Bounding-Box (kein Dreiecks-Polygon-Bug)
+function drawStormAroundBounds(targetGroup,bounds,existingLayers){
+  if(existingLayers&&existingLayers.length){
+    existingLayers.forEach(l=>targetGroup.removeLayer(l));
+    existingLayers.length=0;
   }
+  if(!bounds||!bounds.isValid())return;
+  const s=bounds.getSouth(),n=bounds.getNorth(),w=bounds.getWest(),e=bounds.getEast();
+  const rects=[
+    [[85,-180],[n,180]],
+    [[s,-180],[-85,180]],
+    [[n,-180],[s,w]],
+    [[n,e],[s,180]]
+  ];
+  rects.forEach(b=>{
+    const r=L.rectangle(b,{stroke:false,fillColor:"#c026d3",fillOpacity:.22,interactive:false}).addTo(targetGroup);
+    const el=r.getElement&&r.getElement();
+    if(el){el.setAttribute("fill","url(#stormHatch)");el.setAttribute("fill-opacity","1");}
+    existingLayers.push(r);
+  });
 }
 
 function encodeCompactCode(g){
   const c=polyCenter(g.s.zone)||pickCenter;
-  return `MH1|${g.id}|${(g.name||"Manhunt").slice(0,22).replace(/\|/g,"")}|${c.lat.toFixed(5)}|${c.lng.toFixed(5)}|${g.s.zoneR||600}|${g.s.hunters}|${g.s.min}|${g.s.killR||5}|${g.s.hideSec??300}`;
+  const sh=g.s.shape||selShape||"rect";
+  return `MH1|${g.id}|${(g.name||"Manhunt").slice(0,22).replace(/\|/g,"")}|${c.lat.toFixed(5)}|${c.lng.toFixed(5)}|${g.s.zoneR||600}|${g.s.hunters}|${g.s.min}|${g.s.killR||5}|${g.s.hideSec??300}|${sh}`;
 }
 function decodeCompactCode(raw){
   try{
@@ -726,8 +765,8 @@ function decodeCompactCode(raw){
       else if(u.searchParams.get("join"))return{i:u.searchParams.get("join").toUpperCase()};
     }
     if(s.startsWith("MH1|")){
-      const[,i,n,la,ln,r,h,d,k,hd]=s.split("|");
-      return{i:(i||"").toUpperCase(),n,la:+la,ln:+ln,r:+r||600,h:+h||2,d:+d||45,k:+k||5,hd:+hd||300};
+      const[,i,n,la,ln,r,h,d,k,hd,sh]=s.split("|");
+      return{i:(i||"").toUpperCase(),n,la:+la,ln:+ln,r:+r||600,h:+h||2,d:+d||45,k:+k||5,hd:+hd||300,sh:sh||"rect"};
     }
     if(/^MH-[A-Z0-9]{4,8}$/i.test(s))return{i:s.toUpperCase()};
     return null;
@@ -738,7 +777,6 @@ function buildShareInfo(g){
   const custom=(localStorage.getItem(HOST_KEY)||"").trim();
   const base=(location.href||"").split("#")[0].split("?")[0];
   const hostUrl=/^https?:\/\//i.test(custom)?custom.split("#")[0].split("?")[0]:base;
-  // Link öffnet direkt den Beitreten-Bereich (#join) mit dem Party-Code (?c=...)
   const url=`${hostUrl}?c=${encodeURIComponent(code)}#join`;
   return{code,fullLink:url};
 }
@@ -779,7 +817,7 @@ function newPlayer(name,adm,av){return{id:rid("P-"),name,av:av||(adm?"👑":selA
 function newGame(name,adm,o,fixedId){
   const a=newPlayer(adm,true,"👑");
   const g={id:fixedId||rid("MH-"),name,admin:a.id,status:"lobby",started:null,paused:null,pausedSum:0,radarTick:0,
-    s:Object.assign({hunters:2,min:45,radarEvery:180,boundary:300,kill:true,killR:5,hideSec:300,moveLimit:100,zone:null,zoneR:600},o),
+    s:Object.assign({hunters:2,min:45,radarEvery:180,boundary:300,kill:true,killR:5,hideSec:300,moveLimit:100,zone:null,zoneR:600,shape:"rect"},o),
     players:[a],fx:[],marks:[],chat:[],logs:[]};
   log(g,`Spielraum '${name}' (${g.id}) erstellt.`);
   return g;
@@ -799,11 +837,11 @@ function act(a){const g=G(),me=ME(g);if(!g||!me||!me.adm)return;const t=now();
  else if(a==="resume"&&g.status==="paused"){g.pausedSum+=t-g.paused;g.paused=null;g.status="active";log(g,"Fortgesetzt.")}
  else if(a==="finish"){g.status="finished";log(g,"Spiel beendet.")}
  save()}
-function setZone(lat,lng,r){const g=G();if(!g)return;const rad=Math.max(30,r||+$("aZr").value||600);g.s.zoneR=rad;g.s.zone=box(lat,lng,rad);log(g,`Spielzone aktualisiert (${rad} m Viereck).`);save();toast(`📐 Zone gespeichert (${rad} m)`)}
+function setZone(lat,lng,r){const g=G();if(!g)return;const rad=Math.max(30,r||+$("aZr").value||600);const sh=g.s.shape||selShape||"rect";g.s.zoneR=rad;g.s.shape=sh;g.s.zone=box(lat,lng,rad,sh);log(g,`Spielzone aktualisiert (${SHAPE_NAMES[sh]||sh}, ${rad} m).`);save();toast(`📐 Zone gespeichert (${rad} m)`)}
 
 function updateUserBeaconOnPickMap(){
   if(!pickMap)return;
-  const b=box(pickCenter.lat,pickCenter.lng,Math.max(30,+$("cZ").value||600));
+  const b=box(pickCenter.lat,pickCenter.lng,Math.max(30,+$("cZ").value||600),selShape);
   const badge=$("pInBadge");
   if(!me0){
     badge.className="in-badge wait";
@@ -822,7 +860,7 @@ function updateUserBeaconOnPickMap(){
   const inside=inPoly(me0.lat,me0.lng,b);
   if(inside){
     badge.className="in-badge ok";
-    badge.textContent="✅ Du bist innerhalb der Zone";
+    badge.textContent="✅ Du bist in der Mitte / Zone";
   }else{
     const distCenter=Math.round(hav(me0.lat,me0.lng,pickCenter.lat,pickCenter.lng));
     badge.className="in-badge out";
@@ -835,17 +873,16 @@ function initPickMap(){
  pickMap=L.map("pickMap",{worldCopyJump:true,zoomControl:false}).setView([47.2,9.8],14);
  pickStreet=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(pickMap);
  pickSat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19});
- const initBox=box(pickCenter.lat,pickCenter.lng,600);
- pickStormPoly=L.polygon(makeStormRings(initBox),{stroke:false,fillColor:"#c026d3",fillOpacity:.22,interactive:false}).addTo(pickMap);
- applyStormStyle(pickStormPoly);
+ const initBox=box(pickCenter.lat,pickCenter.lng,600,selShape);
  pickPoly=L.polygon(initBox,{color:"#e879f9",weight:3.5,fill:false,interactive:false,className:"zone-neon-border"}).addTo(pickMap);
+ drawStormAroundBounds(pickMap,pickPoly.getBounds(),pickStormLayers);
  pickPin=L.marker([pickCenter.lat,pickCenter.lng],{
    draggable:true,zIndexOffset:1000,
    icon:L.divIcon({className:"",html:`<div class="zpin">🎯</div>`,iconSize:[38,38],iconAnchor:[19,19]})
  }).addTo(pickMap);
 
- pickCorners=initBox.map(pt=>{
-   const cm=L.marker(pt,{
+ pickCorners=[0,1,2,3].map(i=>{
+   const cm=L.marker(initBox[i]||{lat:pickCenter.lat,lng:pickCenter.lng},{
      draggable:true,zIndexOffset:1050,
      icon:L.divIcon({className:"",html:`<div class="corner-handle" title="Ziehen zum Vergrößern/Verkleinern"></div>`,iconSize:[24,24],iconAnchor:[12,12]})
    }).addTo(pickMap);
@@ -872,20 +909,25 @@ function updatePick(lat,lng,r,fit){
  $("cZ").value=rad;
  $("cZSlider").value=Math.min(5000,Math.max(50,rad));
  document.querySelectorAll("#zPresets .chip").forEach(c=>c.classList.toggle("act",+c.dataset.zr===rad));
+ document.querySelectorAll("#shapePick .chip").forEach(c=>c.classList.toggle("act",c.dataset.shape===selShape));
  const side=rad*2;
  const sideStr=side>=1000?`${(side/1000).toFixed(1)} × ${(side/1000).toFixed(1)} km`:`${side} × ${side} m`;
- $("pInfo").textContent=`Zone: ${rad} m (${sideStr})`;
+ $("pInfo").textContent=`${SHAPE_NAMES[selShape]||"Viereck"} · ${rad} m (${sideStr})`;
  $("pCoord").textContent=`Mitte: ${pickCenter.lat.toFixed(5)}, ${pickCenter.lng.toFixed(5)}`;
  if(pickPin&&pickPoly){
-  const b=box(pickCenter.lat,pickCenter.lng,rad);
+  const b=box(pickCenter.lat,pickCenter.lng,rad,selShape);
   pickPin.setLatLng([pickCenter.lat,pickCenter.lng]);
   pickPoly.setLatLngs(b);
-  if(pickCorners.length===4)b.forEach((pt,i)=>pickCorners[i].setLatLng(pt));
-  if(pickStormPoly){pickStormPoly.setLatLngs(makeStormRings(b));applyStormStyle(pickStormPoly);}
+  const bnds=pickPoly.getBounds();
+  if(pickCorners.length===4){
+    const rectPts=[[bnds.getNorth(),bnds.getWest()],[bnds.getNorth(),bnds.getEast()],[bnds.getSouth(),bnds.getEast()],[bnds.getSouth(),bnds.getWest()]];
+    rectPts.forEach((pt,i)=>pickCorners[i].setLatLng(pt));
+  }
+  drawStormAroundBounds(pickMap,bnds,pickStormLayers);
   if(fit&&pickMap){
-   const bounds=pickPoly.getBounds();
+   const bounds=bnds.pad(0.05);
    if(me0)bounds.extend([me0.lat,me0.lng]);
-   pickMap.fitBounds(bounds,{paddingTopLeft:[35,85],paddingBottomRight:[35,260],maxZoom:16});
+   pickMap.fitBounds(bounds,{paddingTopLeft:[35,85],paddingBottomRight:[35,280],maxZoom:16});
   }
  }
  updateUserBeaconOnPickMap();
@@ -897,16 +939,16 @@ function openAdminPicker(){
  const c=polyCenter(g.s.zone)||me0||pickCenter;
  mCenter={lat:c.lat,lng:c.lng};
  const rad=Math.max(30,+$("aZr").value||g.s.zoneR||600);
+ const sh=g.s.shape||selShape||"rect";
  $("mZRange").value=Math.min(10000,rad);$("mZLbl").textContent=rad+" m";
  setTimeout(()=>{
   if(!mMap){
    mMap=L.map("modalMap",{worldCopyJump:true,zoomControl:false}).setView([mCenter.lat,mCenter.lng],14);
    mStreet=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(mMap);
    mSat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19});
-   const initB=box(mCenter.lat,mCenter.lng,rad);
-   mStormPoly=L.polygon(makeStormRings(initB),{stroke:false,fillColor:"#c026d3",fillOpacity:.22,interactive:false}).addTo(mMap);
-   applyStormStyle(mStormPoly);
+   const initB=box(mCenter.lat,mCenter.lng,rad,sh);
    mPoly=L.polygon(initB,{color:"#e879f9",weight:3.5,fill:false,interactive:false,className:"zone-neon-border"}).addTo(mMap);
+   drawStormAroundBounds(mMap,mPoly.getBounds(),mStormLayers);
    mPin=L.marker([mCenter.lat,mCenter.lng],{draggable:true,icon:L.divIcon({className:"",html:`<div class="zpin">🎯</div>`,iconSize:[38,38],iconAnchor:[19,19]})}).addTo(mMap);
    mMap.on("click",e=>syncModalZone(e.latlng.lat,e.latlng.lng,null,false));
    mPin.on("drag",e=>{const p=e.target.getLatLng();syncModalZone(p.lat,p.lng,null,false)});
@@ -923,12 +965,13 @@ function openAdminPicker(){
 function syncModalZone(lat,lng,r,fit){
  if(lat!==null&&lng!==null)mCenter={lat,lng};
  const rad=Math.max(30,r!==null?r:(+$("mZRange").value||600));
+ const g=G();const sh=(g&&g.s.shape)||selShape||"rect";
  $("mZLbl").textContent=rad+" m";
  if(mPin&&mPoly){
-  const b=box(mCenter.lat,mCenter.lng,rad);
+  const b=box(mCenter.lat,mCenter.lng,rad,sh);
   mPin.setLatLng([mCenter.lat,mCenter.lng]);
   mPoly.setLatLngs(b);
-  if(mStormPoly){mStormPoly.setLatLngs(makeStormRings(b));applyStormStyle(mStormPoly);}
+  drawStormAroundBounds(mMap,mPoly.getBounds(),mStormLayers);
   if(fit&&mMap)mMap.fitBounds(mPoly.getBounds(),{padding:[30,30],maxZoom:16});
  }
 }
@@ -955,7 +998,7 @@ function onPos(lat,lng,acc){
  if(me.st==="active"&&g.status==="active"&&me.lat!==null&&me.t){const dt=Math.max(.5,t-me.t),st=hav(me.lat,me.lng,lat,lng);if(st>=3&&st/dt<=14.5&&acc<=45&&!(me.team==="hunter"&&hiding(g))){me.dist+=st;kmUp(g,me)}}
  Object.assign(me,{lat,lng,acc,t});me.trail.push([lat,lng,t]);me.trail=me.trail.slice(-40);
  if(me.team==="hunter"&&me.st==="active"&&hiding(g)){if(!me.anchor)me.anchor=[lat,lng];else if(acc<=50){const d=hav(me.anchor[0],me.anchor[1],lat,lng),lim=moveLim(g);if(d>=lim){me.st="dq";g.status="finished";g.endReason=`🚫 Sucher ${me.name} hat sich in der Versteckphase ${Math.round(d)} m bewegt.`;log(g,g.endReason);buzz([500,150,500])}else if(d>=lim*.5&&!me.warned){me.warned=true;toast(`⚠️ Nicht bewegen! ${Math.round(d)} m von ${lim} m`);buzz([200,100,200])}}}
- if(!g.s.zone&&me.adm)g.s.zone=box(lat,lng,+$("cZ").value||600);
+ if(!g.s.zone&&me.adm)g.s.zone=box(lat,lng,+$("cZ").value||600,g.s.shape||selShape);
  if(g.status==="active"&&me.st==="active"){if(!inPoly(lat,lng,g.s.zone)){if(!me.out){me.out=t;log(g,`WARNUNG: ${me.name} hat die Zone verlassen!`);buzz([300,100,300])}}else me.out=null}
  checkKills(g);save();
 }
@@ -967,18 +1010,20 @@ function useItem(k){const g=G(),me=ME(g);if(!g||!me||me.st!=="active"||g.status!
  if(k==="team_info"){const r=g.players.filter(p=>p.team==="runner"&&p.st==="active").length;toast(`👥 ${r} Läufer aktiv · ${g.players.filter(p=>p.st==="dead").length} tot`)}
  log(g,`${me.name} aktivierte ${it.name}.`);buzz(60);save()}
 
+let liveStormLayers=[];
 function ensureMap(){if(map)return;const g=G();const c=(g&&polyCenter(g.s.zone))||me0||pickCenter;map=L.map("map",{zoomControl:false}).setView([c.lat,c.lng],15);
  street=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(map);
  sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19});
  zoneL=L.layerGroup().addTo(map);pL=L.layerGroup().addTo(map);eL=L.layerGroup().addTo(map)}
 function pin(p,cls,tag){return L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="pin ${cls}">${esc(p.av||"⚡")}</div>`,iconSize:[38,38],iconAnchor:[19,19]})}).bindPopup(`<b>${esc(p.name)}</b>${tag||""}<br>${esc(p.st)}`)}
 
-function overlays(){if(!map)return;const g=G(),me=ME(g);zoneL.clearLayers();pL.clearLayers();eL.clearLayers();if(!g||!me)return;
+function overlays(){if(!map)return;const g=G(),me=ME(g);zoneL.clearLayers();pL.clearLayers();eL.clearLayers();liveStormLayers.length=0;if(!g||!me)return;
  if(g.s.zone){
-  const rect=g.s.zone.length===4?g.s.zone:box((polyCenter(g.s.zone)||pickCenter).lat,(polyCenter(g.s.zone)||pickCenter).lng,g.s.zoneR||600);
-  const storm=L.polygon(makeStormRings(rect),{stroke:false,fillColor:"#c026d3",fillOpacity:.22,interactive:false}).addTo(zoneL);
-  applyStormStyle(storm);
-  L.polygon(rect,{color:"#e879f9",weight:3.5,fill:false,interactive:false,className:"zone-neon-border"}).addTo(zoneL);
+  const c=polyCenter(g.s.zone)||pickCenter;
+  const sh=g.s.shape||"rect";
+  const coords=g.s.zone.length>=3?g.s.zone:box(c.lat,c.lng,g.s.zoneR||600,sh);
+  const zPoly=L.polygon(coords,{color:"#e879f9",weight:3.5,fill:false,interactive:false,className:"zone-neon-border"}).addTo(zoneL);
+  drawStormAroundBounds(zoneL,zPoly.getBounds(),liveStormLayers);
  }
  const t=now(),fx=g.fx.filter(e=>e.exp>t),tk=g.radarTick>0&&t-g.radarTick<=Math.max(25,g.s.radarEvery*.25);
  const live=team=>fx.some(e=>e.team===team&&RADAR.includes(e.key));
@@ -1009,7 +1054,7 @@ function render(){
  const t=now(),rem=remain(g),team=me.team==="hunter"?"SUCHER":me.team==="runner"?"LÄUFER":"LOBBY";
  const roster=g.players.filter(p=>p.st!=="left"),runners=roster.filter(p=>p.team==="runner"),alive=runners.filter(p=>p.st==="active");
  const sh=buildShareInfo(g);
- $("lId").textContent=g.id;$("lName").textContent=g.name;$("partyRoomCode").textContent=g.id;$("lUrl").textContent=sh.fullLink;$("lCnt").textContent=roster.length;$("lZoneInfo").textContent=`Zone ${g.s.zoneR||600} m`;
+ $("lId").textContent=g.id;$("lName").textContent=g.name;$("partyRoomCode").textContent=g.id;$("lUrl").textContent=sh.fullLink;$("lCnt").textContent=roster.length;$("lZoneInfo").textContent=`${SHAPE_NAMES[g.s.shape||"rect"]||"Viereck"} · ${g.s.zoneR||600} m`;
  $("lAdm").classList.toggle("hidden",!me.adm);$("mAdm").classList.toggle("hidden",!me.adm);
 
  renderQR(sh.fullLink);
@@ -1060,15 +1105,15 @@ function switchTab(mode){
  if(!isC)setSheetExpanded(true);
 }
 
-// Tritt nur einem bestehenden Spielraum bei (erstellt KEIN eigenes neues Spiel als Admin)
 function joinParty(raw,playerName){
  const info=decodeCompactCode(raw);
  const id=(info&&info.i?info.i:String(raw||"").trim()).toUpperCase();
  if(!id)return false;
  S=load();
  let g=S.games[id];
+ const sh=info&&info.sh?info.sh:"rect";
  if(!g&&info&&info.la!==undefined&&!Number.isNaN(info.la)&&!Number.isNaN(info.ln)){
-  g=newGame(info.n||"Manhunt Party","Host",{hunters:info.h||2,min:info.d||45,zoneR:info.r||600,killR:info.k||5,hideSec:info.hd??300,zone:box(info.la,info.ln,info.r||600)},id);
+  g=newGame(info.n||"Manhunt Party","Host",{hunters:info.h||2,min:info.d||45,zoneR:info.r||600,killR:info.k||5,hideSec:info.hd??300,shape:sh,zone:box(info.la,info.ln,info.r||600,sh)},id);
   g.players=[];S.games[id]=g;
  }
  if(!g)return false;
@@ -1086,6 +1131,7 @@ function joinParty(raw,playerName){
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=G(),me=ME(g);
  if(b.dataset.av){selAv=b.dataset.av;document.querySelectorAll("#avPick .avb").forEach(x=>x.classList.toggle("sel",x===b));return}
+ if(b.dataset.shape){selShape=b.dataset.shape;updatePick(null,null,null,true);return}
  if(b.dataset.zr){updatePick(null,null,+b.dataset.zr,true);return}
  if(b.dataset.use)return useItem(b.dataset.use);if(b.dataset.act)return act(b.dataset.act);
  const f=(id,fn)=>{const p=g&&g.players.find(x=>x.id===id);if(p&&me&&me.adm){fn(p);save()}};
@@ -1093,6 +1139,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.kill)f(b.dataset.kill,p=>{p.st="dead";p.out=null;log(g,`☠️ ${p.name} vom Admin als tot markiert.`)});
  if(b.dataset.rev)f(b.dataset.rev,p=>{p.st="active";p.out=null;log(g,`${p.name} reaktiviert.`)})});
 const on=(id,fn)=>$(id).addEventListener("click",fn);
+
+on("bCenterMe",()=>{
+  hasUserPicked=false;
+  if(me0)updatePick(me0.lat,me0.lng,null,true);
+  else gps(true);
+});
 
 on("sheetGrabber",()=>setSheetExpanded(!$("homeSheet").classList.contains("expanded")));
 on("tabCreate",()=>switchTab("create"));
@@ -1106,11 +1158,11 @@ $("cZSlider").addEventListener("change",()=>updatePick(null,null,+$("cZSlider").
 
 on("pWorld",()=>pickMap&&pickMap.setView([25,10],2));
 on("pGps",()=>{hasUserPicked=false;gps(true)});
-on("pSat",()=>{if(!pickMap)return;pickSatOn=!pickSatOn;const el=$("pickMap");el.classList.toggle("dark-tiles",!pickSatOn);if(pickSatOn){pickMap.removeLayer(pickStreet);pickSat.addTo(pickMap)}else{pickMap.removeLayer(pickSat);pickStreet.addTo(pickMap)}if(pickStormPoly)applyStormStyle(pickStormPoly)});
+on("pSat",()=>{if(!pickMap)return;pickSatOn=!pickSatOn;const el=$("pickMap");el.classList.toggle("dark-tiles",!pickSatOn);if(pickSatOn){pickMap.removeLayer(pickStreet);pickSat.addTo(pickMap)}else{pickMap.removeLayer(pickSat);pickStreet.addTo(pickMap)}if(pickPoly)drawStormAroundBounds(pickMap,pickPoly.getBounds(),pickStormLayers)});
 
 on("aZonePick",openAdminPicker);
 $("mZRange").addEventListener("input",()=>syncModalZone(null,null,+$("mZRange").value,true));
-on("mZSat",()=>{if(!mMap)return;mSatOn=!mSatOn;const el=$("modalMap");el.classList.toggle("dark-tiles",!mSatOn);if(mSatOn){mMap.removeLayer(mStreet);mSat.addTo(mMap)}else{mMap.removeLayer(mSat);mStreet.addTo(mMap)}if(mStormPoly)applyStormStyle(mStormPoly)});
+on("mZSat",()=>{if(!mMap)return;mSatOn=!mSatOn;const el=$("modalMap");el.classList.toggle("dark-tiles",!mSatOn);if(mSatOn){mMap.removeLayer(mStreet);mSat.addTo(mMap)}else{mMap.removeLayer(mSat);mStreet.addTo(mMap)}if(mPoly)drawStormAroundBounds(mMap,mPoly.getBounds(),mStormLayers)});
 on("mZClose",()=>$("zModal").classList.add("hidden"));
 on("mZSave",()=>{const r=+$("mZRange").value||600;$("aZr").value=r;setZone(mCenter.lat,mCenter.lng,r);$("zModal").classList.add("hidden")});
 
@@ -1121,7 +1173,7 @@ on("hostSave",()=>{localStorage.setItem(HOST_KEY,$("customHost").value.trim());_
 
 on("bCreate",()=>{const n=$("cName").value.trim(),a=$("cAdmin").value.trim();if(!n||!a)return toast("Bitte Spielname und Name eingeben");
  const zr=Math.max(30,+$("cZ").value||600),hs=Math.max(0,(+$("cHide").value||0)*60),kr=Math.max(1,+$("cKill").value||5);
- const g=newGame(n,a,{hunters:+$("cH").value||2,min:+$("cD").value||45,zoneR:zr,hideSec:hs,killR:kr,zone:box(pickCenter.lat,pickCenter.lng,zr)});
+ const g=newGame(n,a,{hunters:+$("cH").value||2,min:+$("cD").value||45,zoneR:zr,hideSec:hs,killR:kr,shape:selShape,zone:box(pickCenter.lat,pickCenter.lng,zr,selShape)});
  S.games[g.id]=g;S.gid=g.id;S.pid=g.admin;gps(false);
  if(me0){const p=g.players[0];Object.assign(p,{lat:me0.lat,lng:me0.lng,t:now()})}
  $("aZr").value=zr;lastScreen="";save()});
@@ -1146,7 +1198,7 @@ on("bShare",async()=>{
 on("bCopyCode",()=>{const g=G();if(!g)return;navigator.clipboard&&navigator.clipboard.writeText(buildShareInfo(g).fullLink).then(()=>toast("📋 Beitritts-Link kopiert"),()=>toast("Kopieren nicht möglich"))});
 on("bToMap",()=>{lastScreen="";show("v-map")});on("bHome",()=>{S.gid=null;S.pid=null;lastScreen="";save()});on("eHome",()=>{S.gid=null;S.pid=null;lastScreen="";save()});
 on("bShuf",()=>{const g=G();g&&(shuffle(g),save())});on("aShuf",()=>{const g=G();g&&(shuffle(g),save())});on("eRe",rematch);on("bStart",()=>act("start"));on("bAdm",()=>{lastScreen="";show("v-admin")});on("aBack",()=>{lastScreen="";show(G().status==="lobby"?"v-lobby":"v-map")});on("aMap",()=>{lastScreen="";show("v-map")});
-on("aSave",()=>{const g=G();if(!g)return;g.s.killR=Math.max(1,+$("aRad").value||5);g.s.hideSec=Math.max(0,(+$("aHide").value||0)*60);g.s.moveLimit=Math.max(20,+$("aMove").value||100);const zr=Math.max(30,+$("aZr").value||600),c=polyCenter(g.s.zone)||me0||pickCenter;g.s.zoneR=zr;g.s.zone=box(c.lat,c.lng,zr);log(g,`Regeln gespeichert.`);save();toast("💾 Gespeichert")});
+on("aSave",()=>{const g=G();if(!g)return;g.s.killR=Math.max(1,+$("aRad").value||5);g.s.hideSec=Math.max(0,(+$("aHide").value||0)*60);g.s.moveLimit=Math.max(20,+$("aMove").value||100);const zr=Math.max(30,+$("aZr").value||600),c=polyCenter(g.s.zone)||me0||pickCenter;g.s.zoneR=zr;g.s.zone=box(c.lat,c.lng,zr,g.s.shape||selShape);log(g,`Regeln gespeichert.`);save();toast("💾 Gespeichert")});
 on("aZone",()=>{me0?setZone(me0.lat,me0.lng,+$("aZr").value||600):toast("Noch kein GPS")});
 on("mMe",()=>{ensureMap();me0?map.setView([me0.lat,me0.lng],17):gps(false)});
 on("mZoneFit",()=>{ensureMap();const g=G();if(g&&g.s.zone)map.fitBounds(L.polygon(g.s.zone).getBounds(),{padding:[30,30]})});
@@ -1166,7 +1218,6 @@ setInterval(()=>{const g=G(),me=ME(g);if(!g||!me)return;const t=now();let ch=fal
  if(me.st==="dead"&&t-lastKill>5&&lastKill!==-1){lastKill=-1;buzz([500,150,500]);const f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),1000);toast("☠️ Du bist raus!")}else if(me.st!=="dead")lastKill=0;
  ch?save():render()},1000);
 
-// QR-Code / Link öffnet gezielt den Beitreten-Bereich (#join) und tritt dem bestehenden Game bei
 const sp=new URLSearchParams(location.search);
 const incoming=sp.get("c")||sp.get("party")||sp.get("join");
 if(incoming||location.hash==="#join"){
